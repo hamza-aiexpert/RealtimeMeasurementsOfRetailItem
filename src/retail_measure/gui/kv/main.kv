@@ -1,0 +1,101 @@
+#:import C retail_measure.gui.theme
+#:import NoTransition kivy.uix.screenmanager.NoTransition
+
+# Opaque pages, so that the previous one cannot show through while switching.
+<Screen>:
+    canvas.before:
+        Color:
+            rgba: C.BACKGROUND
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+FloatLayout:
+    canvas.before:
+        Color:
+            rgba: C.BACKGROUND
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_x: None
+            width: dp(186)
+            padding: dp(12), dp(18)
+            spacing: dp(5)
+            canvas.before:
+                Color:
+                    rgba: C.SIDEBAR
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            BoxLayout:
+                size_hint_y: None
+                height: dp(58)
+                padding: dp(4), 0, 0, dp(14)
+                spacing: dp(10)
+                Image:
+                    source: app.icon_path
+                    size_hint_x: None
+                    width: dp(36)
+                Label:
+                    text: "Retail Measure"
+                    bold: True
+                    font_size: sp(15)
+                    text_size: self.size
+                    halign: "left"
+                    valign: "middle"
+            NavButton:
+                text: "Home"
+                target: "home"
+            NavButton:
+                text: "Measure size"
+                target: "size"
+            NavButton:
+                text: "Measure distance"
+                target: "distance"
+            NavButton:
+                text: "My marker"
+                target: "marker"
+            NavButton:
+                text: "Tips and help"
+                target: "tips"
+            Widget:
+            Body:
+                text: "The camera is on only while you are on a measure page."
+                color: C.SIDEBAR_TEXT
+                font_size: sp(11)
+
+        ScreenManager:
+            id: pages
+            transition: NoTransition()
+            HomePage:
+                name: "home"
+            MeasurePage:
+                name: "measure"
+            MarkerPage:
+                name: "marker"
+            TipsPage:
+                name: "tips"
+
+    Label:
+        text: app.notice
+        color: C.WHITE
+        font_size: sp(14)
+        opacity: 1 if app.notice else 0
+        size_hint: None, None
+        size: root.width - dp(530), max(dp(46), self.texture_size[1])
+        text_size: self.width, None
+        padding: dp(14), dp(12)
+        halign: "center"
+        x: root.x + dp(216)
+        y: root.y + dp(106)
+        canvas.before:
+            Color:
+                rgba: C.SIDEBAR
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(12)]

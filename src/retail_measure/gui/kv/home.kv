@@ -1,0 +1,64 @@
+#:import C retail_measure.gui.theme
+
+<HomePage@Screen>:
+    ScrollView:
+        do_scroll_x: False
+        bar_width: dp(6)
+        scroll_type: ["bars", "content"]
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(28), dp(24)
+            spacing: dp(18)
+
+            PageTitle:
+                text: "Measure items with your camera"
+                font_size: sp(30)
+            Body:
+                text: "Get the length and width of products, parcels and everyday things. All you need is a camera and a printed square."
+                font_size: sp(16)
+
+            GridLayout:
+                cols: 3
+                spacing: dp(14)
+                size_hint_y: None
+                height: self.minimum_height
+                StepCard:
+                    kind: "print_marker"
+                    title: "1.  Print the marker"
+                    detail: "The app uses this square as its ruler. You print it only once."
+                StepCard:
+                    kind: "place"
+                    title: "2.  Put it by your item"
+                    detail: "Lay both on a plain table, side by side, without touching."
+                StepCard:
+                    kind: "read"
+                    title: "3.  Read the size"
+                    detail: "Point the camera at them. The size appears by itself."
+
+            BoxLayout:
+                size_hint_y: None
+                height: dp(50)
+                spacing: dp(12)
+                MainButton:
+                    text: "Print my marker"
+                    height: dp(50)
+                    on_release: app.go("marker")
+                SoftButton:
+                    text: "I have a marker: start"
+                    height: dp(50)
+                    on_release: app.go("size")
+                SoftButton:
+                    text: "Try an example first"
+                    height: dp(50)
+                    on_release: app.try_example()
+
+            FitCard:
+                Heading:
+                    text: "No webcam?"
+                Body:
+                    text: "Drag a photo onto this window, or use your phone as the camera from the Measure size page."
+                Body:
+                    text: "Your photos and video are processed on this computer. Nothing is uploaded."
+                    font_size: sp(12)

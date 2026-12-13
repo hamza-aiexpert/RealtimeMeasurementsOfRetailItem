@@ -1,0 +1,244 @@
+#:import C retail_measure.gui.theme
+
+# Size and distance share this page.
+<MeasurePage@Screen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(18)
+        spacing: dp(12)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            spacing: dp(8)
+            PageTitle:
+                text: "Measure distance" if app.mode == "distance" else "Measure size"
+                font_size: sp(22)
+                size_hint_y: 1
+                text_size: self.size
+                shorten: True
+            Choice:
+                text: "Switch camera" if app.source_kind == "camera" and app.preview else "Camera"
+                size_hint: None, None
+                size: dp(124), dp(38)
+                active: app.source_kind == "camera"
+                on_release: app.use_camera()
+            Choice:
+                text: "Photo"
+                size_hint: None, None
+                size: dp(78), dp(38)
+                active: app.source_kind == "file"
+                on_release: app.open_photo()
+            Choice:
+                text: "Phone"
+                size_hint: None, None
+                size: dp(78), dp(38)
+                active: app.source_kind == "phone"
+                on_release: app.show_phone_dialog()
+            Choice:
+                text: "Example"
+                size_hint: None, None
+                size: dp(88), dp(38)
+                active: app.source_kind == "example"
+                on_release: app.use_example()
+
+        BoxLayout:
+            spacing: dp(14)
+
+            BoxLayout:
+                orientation: "vertical"
+                spacing: dp(10)
+
+                FloatLayout:
+                    canvas.before:
+                        Color:
+                            rgba: C.PREVIEW
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(14)]
+                    Image:
+                        texture: app.preview
+                        fit_mode: "contain"
+                        opacity: 1 if app.preview else 0
+                        size_hint: None, None
+                        size: self.parent.width - dp(12), self.parent.height - dp(12)
+                        pos_hint: {"center_x": .5, "center_y": .5}
+
+                    BoxLayout:
+                        orientation: "vertical"
+                        spacing: dp(12)
+                        size_hint: None, None
+                        size: min(dp(380), self.parent.width - dp(30)), self.minimum_height
+                        pos_hint: {"center_x": .5, "center_y": .5}
+                        opacity: 0 if app.preview else 1
+                        disabled: bool(app.preview)
+                        Body:
+                            text: app.empty_title
+                            color: C.WHITE
+                            disabled_color: C.WHITE
+                            font_size: sp(19)
+                            bold: True
+                            halign: "center"
+                        Body:
+                            text: app.empty_detail
+                            color: C.SIDEBAR_TEXT
+                            disabled_color: C.SIDEBAR_TEXT
+                            halign: "center"
+                        BoxLayout:
+                            size_hint_y: None
+                            height: dp(40) if app.failed else 0
+                            opacity: 1 if app.failed else 0
+                            disabled: not app.failed
+                            spacing: dp(8)
+                            MainButton:
+                                text: "Try again"
+                                height: self.parent.height
+                                on_release: app.retry()
+                            SoftButton:
+                                text: "Next camera"
+                                height: self.parent.height
+                                on_release: app.next_camera()
+                            SoftButton:
+                                text: "Example"
+                                height: self.parent.height
+                                on_release: app.use_example()
+
+                    Label:
+                        text: "EXAMPLE" if app.source_kind == "example" else "PAUSED"
+                        opacity: 1 if app.source_kind == "example" or app.paused else 0
+                        bold: True
+                        font_size: sp(12)
+                        color: C.WHITE
+                        size_hint: None, None
+                        size: dp(90), dp(26)
+                        x: self.parent.x + dp(14)
+                        top: self.parent.top - dp(14)
+                        canvas.before:
+                            Color:
+                                rgba: C.PRIMARY
+                            RoundedRectangle:
+                                pos: self.pos
+                                size: self.size
+                                radius: [dp(13)]
+
+                BoxLayout:
+                    orientation: "vertical"
+                    size_hint_y: None
+                    height: dp(78)
+                    padding: dp(16), dp(10)
+                    spacing: dp(3)
+                    canvas.before:
+                        Color:
+                            rgba: C.LEVELS[app.tip_level][0]
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                    Widget:
+                    Heading:
+                        text: app.tip_title
+                        color: C.LEVELS[app.tip_level][1]
+                    Body:
+                        text: app.tip_detail
+                        color: C.TEXT
+                        font_size: sp(13)
+                    Widget:
+
+            Card:
+                size_hint_x: None
+                width: dp(268)
+
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(34)
+                    spacing: dp(6)
+                    Choice:
+                        text: "cm"
+                        height: dp(34)
+                        active: app.unit == "cm"
+                        on_release: app.set_unit("cm")
+                    Choice:
+                        text: "mm"
+                        height: dp(34)
+                        active: app.unit == "mm"
+                        on_release: app.set_unit("mm")
+                    Choice:
+                        text: "inches"
+                        height: dp(34)
+                        active: app.unit == "in"
+                        on_release: app.set_unit("in")
+
+                Heading:
+                    text: "Distance" if app.mode == "distance" else "Results"
+
+                ScrollView:
+                    do_scroll_x: False
+                    bar_width: dp(5)
+                    BoxLayout:
+                        orientation: "vertical"
+                        size_hint_y: None
+                        height: self.minimum_height
+                        spacing: dp(8)
+                        ResultList:
+                            rows: app.results
+                            orientation: "vertical"
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(8)
+                        Body:
+                            text: app.results_hint
+                            height: self.texture_size[1] if self.text else 0
+                            opacity: 1 if self.text else 0
+
+                BoxLayout:
+                    orientation: "vertical"
+                    spacing: dp(6)
+                    size_hint_y: None
+                    height: dp(122) if app.show_setup else 0
+                    opacity: 1 if app.show_setup else 0
+                    disabled: not app.show_setup
+                    Body:
+                        text: "Tape-measured distance to marker (" + app.unit + ")"
+                        height: dp(30) if app.show_setup else 0
+                        font_size: sp(12)
+                    Field:
+                        id: known_distance
+                        hint_text: "Type the distance"
+                        height: dp(38) if app.show_setup else 0
+                        input_filter: lambda text, undo: "".join(c for c in text if c in "0123456789.,")
+                        on_text_validate: app.set_up_distance(self.text)
+                    MainButton:
+                        text: "Set up"
+                        height: dp(42) if app.show_setup else 0
+                        on_release: app.set_up_distance(known_distance.text)
+
+                SoftButton:
+                    text: "Set up again"
+                    height: dp(34) if app.can_redo_setup else 0
+                    opacity: 1 if app.can_redo_setup else 0
+                    disabled: not app.can_redo_setup
+                    on_release: app.redo_setup()
+
+                Body:
+                    text: "Marker: " + app.marker_label + "   [ref=marker][color=2463EB][b]Change[/b][/color][/ref]"
+                    markup: True
+                    font_size: sp(12)
+                    on_ref_press: app.go("marker")
+
+                MainButton:
+                    text: "Resume" if app.paused else "Freeze picture"
+                    disabled: not (app.can_pause and app.preview)
+                    on_release: app.paused = not app.paused
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(38)
+                    spacing: dp(8)
+                    SoftButton:
+                        text: "Copy"
+                        disabled: not app.results
+                        on_release: app.copy_results()
+                    SoftButton:
+                        text: "Save picture"
+                        disabled: not app.preview
+                        on_release: app.save_picture()

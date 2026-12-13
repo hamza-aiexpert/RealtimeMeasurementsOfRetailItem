@@ -1,0 +1,87 @@
+#:import C retail_measure.gui.theme
+
+<TipsPage@Screen>:
+    ScrollView:
+        do_scroll_x: False
+        bar_width: dp(6)
+        scroll_type: ["bars", "content"]
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(28), dp(24)
+            spacing: dp(14)
+
+            PageTitle:
+                text: "Tips for accurate results"
+
+            GridLayout:
+                cols: 2
+                spacing: dp(12)
+                size_hint_y: None
+                height: self.minimum_height
+                TipCard:
+                    kind: "above"
+                    verdict: "good"
+                    title: "Look from above"
+                    detail: "Hold the camera over the table. A slight angle is fine."
+                TipCard:
+                    kind: "steep"
+                    verdict: "bad"
+                    title: "Not from the side"
+                    detail: "A steep angle stretches the picture."
+                TipCard:
+                    kind: "place"
+                    verdict: "good"
+                    title: "Use a plain surface"
+                    detail: "Pick a color that differs from your item."
+                TipCard:
+                    kind: "busy"
+                    verdict: "bad"
+                    title: "Avoid patterns"
+                    detail: "Wood grain, tablecloths and clutter confuse the camera."
+                TipCard:
+                    kind: "light"
+                    verdict: "good"
+                    title: "Use soft, even light"
+                    detail: "Daylight or a ceiling light works well."
+                TipCard:
+                    kind: "shadow"
+                    verdict: "bad"
+                    title: "Avoid hard shadows"
+                    detail: "A dark shadow gets measured as part of the item."
+                TipCard:
+                    kind: "level"
+                    verdict: "good"
+                    title: "Raise it for thick items"
+                    detail: "Rest the marker on something as tall as the item."
+                TipCard:
+                    kind: "cut_off"
+                    verdict: "bad"
+                    title: "Don't cut items off"
+                    detail: "Anything touching the edge of the picture is skipped."
+
+            PageTitle:
+                text: "Something not working?"
+                font_size: sp(22)
+            QuestionCard:
+                title: "The marker isn't found"
+                detail: "Show all of the black square and some white paper around it. Keep the paper flat, out of glare, and move closer if it looks small."
+            QuestionCard:
+                title: "My item isn't found"
+                detail: "It may match the table's color, touch the marker, or reach the edge of the picture. Put a sheet of contrasting paper or cloth underneath that fills the whole view."
+            QuestionCard:
+                title: "Every size is wrong by the same amount"
+                detail: "The marker was probably resized by the printer or the screen. Measure the black square with a ruler and type that width on the My marker page."
+            QuestionCard:
+                title: "The camera won't start"
+                detail: "Close other apps that use it, such as Zoom or Teams. In Windows, open Settings, Privacy, Camera and allow desktop apps. With several cameras, press Switch camera or Next camera."
+            QuestionCard:
+                title: "My phone won't connect"
+                detail: "Start the server in the phone's camera app and keep that app open. Use the same Wi-Fi as this computer, not a guest network, and type the IPv4 address the phone shows. A black picture means the lens is covered or the room is dark."
+            QuestionCard:
+                title: "The distance is off"
+                detail: "Set it up again at about the distance you want to measure. Do this again whenever you change camera or zoom."
+            QuestionCard:
+                title: "How exact is it?"
+                detail: "It gives a good estimate of flat length and width. It does not measure height, and it is not a certified instrument. Use a ruler when an exact fit matters."

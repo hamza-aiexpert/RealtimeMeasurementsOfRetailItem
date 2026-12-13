@@ -1,0 +1,22 @@
+RETAIL MEASURE
+Measure the length and width of things with your camera.
+
+START
+  1. If this is still inside a zip file, choose "Extract All" first.
+  2. Double-click "Retail Measure".
+  3. Press "Try an example first", or "Print my marker" to measure your own things.
+
+Nothing needs to be installed. The first start can take a few seconds.
+
+IF WINDOWS SAYS "WINDOWS PROTECTED YOUR PC"
+  The app is not code-signed, so Windows does not know its publisher.
+  Continue only if you got this file from the project's official page:
+  click "More info", then "Run anyway".
+
+PRIVACY
+  Your photos and video are processed on this computer. Nothing is uploaded.
+  Settings are kept in the ".retail-measure" folder inside your user folder.
+  Saved pictures and markers go to Documents\Retail Measure.
+
+REMOVE
+  Delete this folder.

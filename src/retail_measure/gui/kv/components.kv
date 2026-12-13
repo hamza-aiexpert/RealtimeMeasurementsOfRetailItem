@@ -1,0 +1,234 @@
+#:import C retail_measure.gui.theme
+
+<Body@Label>:
+    color: C.MUTED
+    font_size: sp(14)
+    size_hint_y: None
+    height: self.texture_size[1]
+    text_size: self.width, None
+    halign: "left"
+    valign: "middle"
+
+<Heading@Body>:
+    color: C.TEXT
+    font_size: sp(17)
+    bold: True
+
+<PageTitle@Body>:
+    color: C.TEXT
+    font_size: sp(27)
+    bold: True
+
+<Card@BoxLayout>:
+    orientation: "vertical"
+    padding: dp(16)
+    spacing: dp(8)
+    canvas.before:
+        Color:
+            rgba: C.SURFACE
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(14)]
+        Color:
+            rgba: C.BORDER
+        Line:
+            rounded_rectangle: (*self.pos, *self.size, dp(14))
+
+<FitCard@Card>:
+    size_hint_y: None
+    height: self.minimum_height
+
+<MainButton@Button>:
+    size_hint_y: None
+    height: dp(42)
+    font_size: sp(15)
+    bold: True
+    color: C.WHITE
+    background_color: C.CLEAR
+    background_normal: ""
+    disabled_color: C.WHITE
+    background_disabled_normal: ""
+    canvas.before:
+        Color:
+            rgba: C.DISABLED if self.disabled else C.PRIMARY_DOWN if self.state == "down" else C.PRIMARY
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<SoftButton@Button>:
+    size_hint_y: None
+    height: dp(38)
+    font_size: sp(14)
+    bold: True
+    color: C.PRIMARY
+    background_color: C.CLEAR
+    background_normal: ""
+    disabled_color: C.FADED
+    background_disabled_normal: ""
+    canvas.before:
+        Color:
+            rgba: C.BACKGROUND if self.disabled else C.SOFT_DOWN if self.state == "down" else C.SOFT
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<Choice@ButtonBehavior+Label>:
+    active: False
+    size_hint_y: None
+    height: dp(36)
+    font_size: sp(14)
+    bold: True
+    color: C.WHITE if self.active else C.PRIMARY
+    canvas.before:
+        Color:
+            rgba: C.PRIMARY if self.active else C.SOFT
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<NavButton@ButtonBehavior+Label>:
+    target: ""
+    size_hint_y: None
+    height: dp(44)
+    font_size: sp(15)
+    bold: app.page == self.target
+    color: C.WHITE if app.page == self.target else C.SIDEBAR_TEXT
+    text_size: self.width - dp(28), self.height
+    halign: "left"
+    valign: "middle"
+    on_release: app.go(self.target)
+    canvas.before:
+        Color:
+            rgba: C.SIDEBAR_ACTIVE if app.page == self.target else C.CLEAR
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<Field@TextInput>:
+    size_hint_y: None
+    height: dp(38)
+    multiline: False
+    write_tab: False
+    font_size: sp(15)
+    padding: dp(10), dp(9)
+    background_normal: ""
+    background_active: ""
+    background_color: C.BACKGROUND
+    foreground_color: C.TEXT
+    cursor_color: C.PRIMARY
+    canvas.after:
+        Color:
+            rgba: C.PRIMARY if self.focus else C.BORDER
+        Line:
+            rounded_rectangle: (*self.pos, *self.size, dp(6))
+
+<StepCard@FitCard>:
+    kind: "place"
+    title: ""
+    detail: ""
+    Illustration:
+        kind: root.kind
+        size_hint_y: None
+        height: dp(104)
+    Heading:
+        text: root.title
+    Body:
+        text: root.detail
+
+<TipCard@Card>:
+    kind: "place"
+    verdict: "none"
+    title: ""
+    detail: ""
+    orientation: "horizontal"
+    size_hint_y: None
+    height: dp(132)
+    spacing: dp(14)
+    Illustration:
+        kind: root.kind
+        verdict: root.verdict
+        size_hint_x: None
+        width: dp(128)
+    BoxLayout:
+        orientation: "vertical"
+        spacing: dp(6)
+        Widget:
+        Heading:
+            text: root.title
+        Body:
+            text: root.detail
+        Widget:
+
+<QuestionCard@FitCard>:
+    title: ""
+    detail: ""
+    Heading:
+        text: root.title
+    Body:
+        text: root.detail
+
+<ResultRow>:
+    orientation: "vertical"
+    size_hint_y: None
+    height: dp(62)
+    padding: dp(12), dp(7)
+    canvas.before:
+        Color:
+            rgba: C.BACKGROUND
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
+    Body:
+        text: root.name_text
+        font_size: sp(12)
+    Body:
+        text: root.value_text
+        color: C.TEXT
+        font_size: sp(21)
+        bold: True
+
+<PhoneDialog>:
+    size_hint: None, None
+    size: min(dp(540), self.get_parent_window().width if self.get_parent_window() else dp(540)), content.height
+    background: ""
+    background_color: C.CLEAR
+    overlay_color: 0, 0, 0, .55
+    FitCard:
+        id: content
+        spacing: dp(12)
+        padding: dp(24)
+        PageTitle:
+            text: "Use your phone as the camera"
+            font_size: sp(21)
+        Body:
+            text: "1.  Put the phone and this computer on the same Wi-Fi."
+        Body:
+            text: "2.  Install an IP camera app on the phone, for example IP Webcam on Android, and start its server."
+        Body:
+            text: "3.  Type the address the app shows on the phone, like 192.168.1.5:8080. The app finds the video by itself."
+        Field:
+            id: address
+            text: root.address
+            hint_text: "192.168.1.5:8080"
+            on_text_validate: root.connect(self.text)
+        Body:
+            text: "The address is not saved, because it can contain a password."
+            font_size: sp(12)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(42)
+            spacing: dp(10)
+            SoftButton:
+                text: "Cancel"
+                height: dp(42)
+                on_release: root.dismiss()
+            MainButton:
+                text: "Connect"
+                disabled: not address.text.strip()
+                on_release: root.connect(address.text)

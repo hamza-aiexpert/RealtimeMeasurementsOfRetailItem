@@ -1,0 +1,106 @@
+#:import C retail_measure.gui.theme
+
+<MarkerPage@Screen>:
+    ScrollView:
+        do_scroll_x: False
+        bar_width: dp(6)
+        scroll_type: ["bars", "content"]
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(28), dp(24)
+            spacing: dp(14)
+
+            PageTitle:
+                text: "Set up your marker"
+            Body:
+                text: "The marker tells the app how big things really are, so its size matters."
+
+            FitCard:
+                Heading:
+                    text: "1.  Choose a size"
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(44)
+                    spacing: dp(10)
+                    Choice:
+                        text: "Small, 5 cm"
+                        height: dp(44)
+                        active: app.print_cm == 5
+                        on_release: app.print_cm = 5
+                    Choice:
+                        text: "Standard, 10 cm"
+                        height: dp(44)
+                        active: app.print_cm == 10
+                        on_release: app.print_cm = 10
+                    Choice:
+                        text: "Large, 15 cm"
+                        height: dp(44)
+                        active: app.print_cm == 15
+                        on_release: app.print_cm = 15
+                Body:
+                    text:
+                        ("Best for small things such as cards, jewelry and cosmetics." if app.print_cm == 5
+                        else "Best for large things, or when the camera is far away." if app.print_cm == 15
+                        else "Best for most things, from a phone to a laptop.")
+
+            FitCard:
+                Heading:
+                    text: "2.  Print it"
+                Body:
+                    text: 'In the print window choose "Actual size" or "100%". Do not choose "Fit to page". A4 and Letter paper both work.'
+                MainButton:
+                    text: "Open the page to print"
+                    on_release: app.print_marker()
+
+            FitCard:
+                Heading:
+                    text: "3.  Check it with a ruler"
+                Body:
+                    text: "Measure the black square, not the dashed line. If it came out a little different, type the width you measured. That keeps your results accurate."
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(38)
+                    spacing: dp(10)
+                    Field:
+                        text: app.marker_text
+                        input_filter: lambda text, undo: "".join(c for c in text if c in "0123456789.,")
+                        on_text: app.set_marker_text(self.text)
+                    Choice:
+                        text: "cm"
+                        height: dp(38)
+                        size_hint_x: None
+                        width: dp(64)
+                        active: app.unit == "cm"
+                        on_release: app.set_unit("cm")
+                    Choice:
+                        text: "mm"
+                        height: dp(38)
+                        size_hint_x: None
+                        width: dp(64)
+                        active: app.unit == "mm"
+                        on_release: app.set_unit("mm")
+                    Choice:
+                        text: "inches"
+                        height: dp(38)
+                        size_hint_x: None
+                        width: dp(74)
+                        active: app.unit == "in"
+                        on_release: app.set_unit("in")
+                Body:
+                    text: "Please enter a width above zero." if not app.marker_valid else "Saved automatically."
+                    color: C.MUTED if app.marker_valid else C.BAD
+                    font_size: sp(12)
+
+            FitCard:
+                Heading:
+                    text: "No printer?"
+                Body:
+                    text: "A marker shown on a phone or tablet works too, including ones from online generators. Screens resize it, so a marker labeled 100 mm is usually not 100 mm: hold a ruler to the screen and type that width above. Turn off auto-rotate and don't zoom afterwards."
+
+            MainButton:
+                text: "Done, start measuring"
+                height: dp(50)
+                disabled: not app.marker_valid
+                on_release: app.go("size")

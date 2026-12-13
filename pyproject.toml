@@ -34,7 +34,7 @@ classifiers = [
     "Topic :: Multimedia :: Video :: Capture",
     "Topic :: Scientific/Engineering :: Image Recognition",
 ]
-dependencies = ["numpy>=1.26", "opencv-python>=4.8,<5"]
+dependencies = ["numpy>=1.26", "opencv-python>=4.8,<6"]
 
 [project.urls]
 Homepage = "https://github.com/hamza-aiexpert/RealtimeMeasurementsOfRetailItem"
